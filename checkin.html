@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日常跑步打卡 · 七七战队</title>
+<meta name="description" content="七七战队日常打卡：今日打卡人数、本周跑量、连续打卡榜、打卡日历热力图，以及队内通用的配速与心率计算器。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="checkin.html">
+<div id="progress"></div>
+<header id="siteHeader"></header>
+
+<main>
+  <section class="checkin-hero">
+    <div class="wrap">
+      <div class="crumb" style="font-size:11.5px;letter-spacing:.16em;color:rgba(251,247,241,.45);font-weight:700;margin-bottom:16px">
+        <a href="index.html" style="color:rgba(251,247,241,.7)">首页</a> / 日常跑步打卡
+      </div>
+      <div class="ci-head">
+        <div>
+          <h1>今天，<span>跑了吗</span></h1>
+          <p>打卡不是给别人看的。它只是让你在某天回头看的时候，发现「原来我已经跑了这么远」。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn btn--lime" id="doCheckin">我要打卡
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <a class="btn" href="#tools" style="background:transparent;border-color:rgba(251,247,241,.4);color:#fbf7f1">配速计算器</a>
+        </div>
+      </div>
+
+      <div class="ci-stats">
+        <div><b><span id="ciToday" data-base="36">36</span><em>人</em></b><span>今日打卡人数</span></div>
+        <div><b>468<em>km</em></b><span>本周全队跑量</span></div>
+        <div><b>41<em>天</em></b><span>最长连续打卡</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个人 + 热力图 -->
+  <section class="section" style="padding-top:clamp(34px,5vw,60px)">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(24px,4vw,54px);align-items:start">
+        <div data-reveal>
+          <span class="eyebrow">MY LOG</span>
+          <h2 style="font-size:clamp(24px,3vw,34px);margin:12px 0 6px;letter-spacing:-.03em">我的打卡</h2>
+          <p style="font-size:13px;color:var(--muted)">本机记录，不上传。换设备或清理浏览器数据后会重置。</p>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 0">
+            <div style="background:var(--paper);padding:16px 14px"><b style="display:block;font-size:26px;font-weight:900;line-height:1"><span id="myCount">0</span><i style="font-style:normal;font-size:.45em;color:var(--pink);margin-left:3px">次</i></b><span style="font-size:10.5px;color:var(--muted);letter-spacing:.08em">累计打卡</span></div>
+            <div style="background:var(--paper);padding:16px 14px"><b style="display:block;font-size:26px;font-weight:900;line-height:1"><span id="myKm">0</span><i style="font-style:normal;font-size:.45em;color:var(--pink);margin-left:3px">km</i></b><span style="font-size:10.5px;color:var(--muted);letter-spacing:.08em">累计距离</span></div>
+            <div style="background:var(--paper);padding:16px 14px"><b style="display:block;font-size:26px;font-weight:900;line-height:1"><span id="myStreak">0</span><i style="font-style:normal;font-size:.45em;color:var(--pink);margin-left:3px">天</i></b><span style="font-size:10.5px;color:var(--muted);letter-spacing:.08em">连续天数</span></div>
+          </div>
+          <ul class="my-list" id="myList"><li class="empty">还没有记录，点上方「我要打卡」完成第一次。</li></ul>
+        </div>
+
+        <div data-reveal data-delay="1">
+          <span class="eyebrow">TEAM HEATMAP</span>
+          <h2 style="font-size:clamp(24px,3vw,34px);margin:12px 0 6px;letter-spacing:-.03em">全队打卡日历</h2>
+          <p style="font-size:13px;color:var(--muted)">近 12 周，颜色越深表示当天打卡人数越多。鼠标悬停看具体数据。</p>
+          <div style="border:1px solid var(--line);padding:18px;margin-top:18px;background:#fff">
+            <div class="heata" id="heatGrid" aria-label="打卡热力图"></div>
+            <div class="heata-legend">
+              <span style="margin-right:6px">少</span>
+              <i style="background:#EDE6DC"></i><i style="background:#FFD3DF"></i><i style="background:#FFA8BF"></i><i style="background:#FF6E93"></i><i style="background:#FF2E63"></i>
+              <span style="margin-left:6px">多</span>
+              <span style="margin-left:auto">平均每天 <b style="color:var(--ink)">24</b> 人打卡</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 榜单 -->
+  <section class="section" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div><span class="idx">WEEKLY BOARD</span><h2>本周<em>坚持榜</em></h2></div>
+        <p>按本周跑量排序，数据由队员自填，仅作互相打气用。月底清零，不累积、不考核。</p>
+      </div>
+      <div class="grid-2" style="gap:clamp(24px,4vw,54px)">
+        <div class="rank" data-reveal style="background:var(--paper);padding:8px 22px;border:1px solid var(--line)">
+          <div class="rank__row"><span class="rank__no">01</span><span class="rank__name">阿哲 <small>6'30" 组领跑 · 连续 41 天</small></span><span class="rank__val">58.2 km</span><span class="rank__bar"><i data-v="100"></i></span></div>
+          <div class="rank__row"><span class="rank__no">02</span><span class="rank__name">小雨 <small>7'00" 组领跑 · 连续 33 天</small></span><span class="rank__val">52.6 km</span><span class="rank__bar"><i data-v="90"></i></span></div>
+          <div class="rank__row"><span class="rank__no">03</span><span class="rank__name">老王 <small>收队组 · 连续 28 天</small></span><span class="rank__val">45.0 km</span><span class="rank__bar"><i data-v="77"></i></span></div>
+          <div class="rank__row"><span class="rank__no">04</span><span class="rank__name">Momo <small>后勤组 · 连续 19 天</small></span><span class="rank__val">38.4 km</span><span class="rank__bar"><i data-v="66"></i></span></div>
+          <div class="rank__row"><span class="rank__no">05</span><span class="rank__name">大鹏 <small>摄影组 · 连续 12 天</small></span><span class="rank__val">33.8 km</span><span class="rank__bar"><i data-v="58"></i></span></div>
+          <div class="rank__row"><span class="rank__no">06</span><span class="rank__name">林医生 <small>安全组 · 连续 11 天</small></span><span class="rank__val">28.5 km</span><span class="rank__bar"><i data-v="49"></i></span></div>
+        </div>
+        <div data-reveal data-delay="1">
+          <div class="notice" style="margin-bottom:16px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+            <div><strong>月度达标线：</strong>12 次 或 60 公里，达成其一即可。连续天数只用于展示，不与权益挂钩。</div>
+          </div>
+          <h3 style="font-size:19px;margin-bottom:10px">本周团跑安排</h3>
+          <div style="border-top:1px solid var(--line)">
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px"><b>周二 6:30</b><span style="color:var(--muted)">公园东门 · 5–8 km 轻松跑</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px"><b>周四 6:30</b><span style="color:var(--muted)">公园东门 · 节奏跑 + 核心</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px"><b>周六 7:00</b><span style="color:var(--muted)">江岸步道 · 10–15 km 长距离</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px;padding:13px 0;font-size:14px"><b>周五 20:00</b><span style="color:var(--muted)">夏季夜跑 · 5 km 环线</span></div>
+          </div>
+          <a class="btn btn--sm" href="join.html" style="margin-top:18px">第一次来？看集合指引</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工具 -->
+  <section class="section" id="tools" style="scroll-margin-top:80px">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div><span class="idx">TOOLS</span><h2>两个<em>常用的小工具</em></h2></div>
+        <p>算配速、看心率区间，队里每次赛前都会用。数值为估算，供参考。</p>
+      </div>
+      <div class="grid-2" style="gap:20px">
+        <div class="card" id="paceTool" data-reveal style="padding:24px">
+          <h3 style="font-size:20px;margin-bottom:6px">配速计算器</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px">输入距离与用时，自动换算配速、时速与半马/全马预测。</p>
+          <div class="field-row">
+            <div class="field"><label for="pcDist">距离（公里）</label><input id="pcDist" type="number" min="0.1" step="0.1" value="10"></div>
+            <div class="field"><label for="pcMin">用时（分）</label><input id="pcMin" type="number" min="0" step="1" value="60"></div>
+          </div>
+          <div class="field" style="max-width:180px"><label for="pcSec">秒</label><input id="pcSec" type="number" min="0" max="59" step="1" value="0"></div>
+          <div id="pcOut"></div>
+        </div>
+
+        <div class="card" id="hrTool" data-reveal data-delay="1" style="padding:24px">
+          <h3 style="font-size:20px;margin-bottom:6px">心率区间计算器</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px">按最大心率法估算五个训练区间，附储备心率有氧上限。</p>
+          <div class="field-row">
+            <div class="field"><label for="hrAge">年龄</label><input id="hrAge" type="number" min="10" max="90" value="30"></div>
+            <div class="field"><label for="hrRest">静息心率（可选）</label><input id="hrRest" type="number" min="35" max="100" value="60"></div>
+          </div>
+          <div id="hrOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 日常照片墙 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div><span class="idx">DAILY WALL</span><h2>每天<em>跑过的地方</em></h2></div>
+        <p>这些不是比赛，也没有成绩。就是普通的一天，出门，跑一圈，回来。</p>
+      </div>
+      <div class="masonry" data-gallery="daily">
+        <a class="ph" style="aspect-ratio:9/16" data-lightbox data-gallery="daily" href="javascript:;" data-type="video" data-src="assets/video/v7.mp4" data-poster="assets/img/poster/v7.jpg" data-title="路灯亮起来的夜跑" data-meta="2026.08 · 周五夜跑" data-desc="跑到第三公里，路灯刚好一排排亮起来。这段 10 秒是队里最爱的一段视频。">
+          <img src="assets/img/poster/v7.jpg" alt="夜跑视频封面" loading="lazy">
+          <span class="ph__play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+          <span class="ph__cap">夜跑 · 10 秒</span>
+        </a>
+        <a class="ph" style="aspect-ratio:9/16" data-lightbox data-gallery="daily" href="javascript:;" data-type="video" data-src="assets/video/v3.mp4" data-poster="assets/img/poster/v3.jpg" data-title="边跑边自拍的一段" data-meta="2026.07 · 公园步道" data-desc="她在前面跑，后面的人在镜头里比了个耶。12 秒，晃得厉害，但很真实。">
+          <img src="assets/img/poster/v3.jpg" alt="跑步自拍视频封面" loading="lazy">
+          <span class="ph__play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+          <span class="ph__cap">跑步自拍 · 12 秒</span>
+        </a>
+        <a class="ph" style="aspect-ratio:4/3" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-01.jpg" data-title="林荫步道上的配速组" data-meta="2026.09 · 周二晨跑" data-desc="六点半的公园还没什么人，前面那组已经跑出去一百米了。">
+          <img src="assets/img/thumb/img-01.jpg" alt="林荫步道集体跑" loading="lazy"><span class="ph__cap">周二 · 晨跑</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-03.jpg" data-title="田径场的一圈" data-meta="2026.08 · 场地训练" data-desc="操场刷圈最枯燥，但也最容易把配速跑稳。">
+          <img src="assets/img/thumb/img-03.jpg" alt="田径场跑步" loading="lazy"><span class="ph__cap">场地 · 刷圈</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-09.jpg" data-title="竖个大拇指" data-meta="2026.07 · 公园" data-desc="跑到一半被叫住拍照，顺手比了个赞。">
+          <img src="assets/img/thumb/img-09.jpg" alt="跑步竖拇指" loading="lazy"><span class="ph__cap">途中 · 比个赞</span>
+        </a>
+        <a class="ph" style="aspect-ratio:4/3" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-13.jpg" data-title="并排的两公里" data-meta="2026.06 · 步道" data-desc="配速一样的时候，并排跑最省力，也最适合聊天。">
+          <img src="assets/img/thumb/img-13.jpg" alt="两位女性跑步" loading="lazy"><span class="ph__cap">并排 · 两公里</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-24.jpg" data-title="湿地边的自拍" data-meta="2026.09 · 湿地步道" data-desc="跑到湿地边上，三个人停下来拍了一张，然后继续跑。">
+          <img src="assets/img/thumb/img-24.jpg" alt="湿地自拍" loading="lazy"><span class="ph__cap">湿地 · 自拍</span>
+        </a>
+        <a class="ph" style="aspect-ratio:4/3" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-27.jpg" data-title="草坪旁的五个背影" data-meta="2026.05 · 公园" data-desc="夏天草长得最旺的时候，步道两边全是绿色。">
+          <img src="assets/img/thumb/img-27.jpg" alt="草坪旁跑步" loading="lazy"><span class="ph__cap">夏天 · 草坪</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-29.jpg" data-title="秋日步道上的三个人" data-meta="2026.11 · 公园" data-desc="树叶刚开始黄，跑起来有一点脆脆的声音。">
+          <img src="assets/img/thumb/img-29.jpg" alt="秋日步道" loading="lazy"><span class="ph__cap">秋天 · 三个人</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-30.jpg" data-title="落叶铺满的步道" data-meta="2026.11 · 公园" data-desc="一个人跑的时候，会听见自己的脚步声。">
+          <img src="assets/img/thumb/img-30.jpg" alt="落叶步道" loading="lazy"><span class="ph__cap">落叶 · 一个人</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-35.jpg" data-title="彩色标线上的五个人" data-meta="2026.10 · 步道" data-desc="这条红蓝标线的步道，是我们最常跑的路线。">
+          <img src="assets/img/thumb/img-35.jpg" alt="彩色步道跑步" loading="lazy"><span class="ph__cap">路线 · 彩色标线</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-36.jpg" data-title="高架桥下的四个人" data-meta="2026.10 · 公园北段" data-desc="过了高架桥就是折返点，也是全程最凉快的一段。">
+          <img src="assets/img/thumb/img-36.jpg" alt="高架桥下跑步" loading="lazy"><span class="ph__cap">北段 · 高架桥</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-54.jpg" data-title="迎面跑来的配速组" data-meta="2026.09 · 彩色跑道" data-desc="摄影师永远蹲在同一个弯道，等大家跑过来。">
+          <img src="assets/img/thumb/img-54.jpg" alt="迎面跑来的跑者" loading="lazy"><span class="ph__cap">弯道 · 迎面</span>
+        </a>
+        <a class="ph" style="aspect-ratio:4/3" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-56.jpg" data-title="周日早上的步道" data-meta="2026.08 · 公园" data-desc="人最多的一次，前后加起来二十多个。">
+          <img src="assets/img/thumb/img-56.jpg" alt="多人跑步" loading="lazy"><span class="ph__cap">周日 · 大部队</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 规则 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(24px,4vw,54px);align-items:start">
+        <div data-reveal>
+          <span class="eyebrow">HOW IT WORKS</span>
+          <h2 style="font-size:clamp(24px,3vw,34px);margin:12px 0 18px;letter-spacing:-.03em">打卡怎么打</h2>
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;gap:16px"><b style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:13px">1</b><div><b style="display:block">跑完再打</b><span style="font-size:13.5px;color:var(--muted)">当天或次日补记都可以，日期可改。诚实填写，没人在意你跑了多少。</span></div></div>
+            <div style="display:flex;gap:16px"><b style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:13px">2</b><div><b style="display:block">填距离和用时</b><span style="font-size:13.5px;color:var(--muted)">系统自动算配速。走路也算，选「跑走结合」即可。</span></div></div>
+            <div style="display:flex;gap:16px"><b style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:13px">3</b><div><b style="display:block">顺手发张照片</b><span style="font-size:13.5px;color:var(--muted)">照片会进入队内照片墙。发之前确认画面里的人同意。</span></div></div>
+          </div>
+          <div class="notice" style="margin-top:22px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+            <div>本页打卡记录保存在你自己的浏览器里，不上传服务器。若要汇总到队内榜单，请在群里发一张截图。</div>
+          </div>
+        </div>
+
+        <div class="masonry" data-reveal data-delay="1" style="columns:2">
+          <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="ci" href="javascript:;" data-src="assets/img/full/img-04.jpg" data-title="水杉林里的挥手" data-meta="2026.10 · 晨跑" data-desc="秋天水杉变色的那两周，是全年最好跑的时候。">
+            <img src="assets/img/thumb/img-04.jpg" alt="水杉林中的跑者" loading="lazy"><span class="ph__cap">晨跑 · 水杉林</span>
+          </a>
+          <a class="ph" style="aspect-ratio:1" data-lightbox data-gallery="ci" href="javascript:;" data-src="assets/img/full/img-55.jpg" data-title="夜跑五公里" data-meta="2026.07 · 夏季夜跑" data-desc="晚上八点的公园，路灯一盏一盏亮起来，跑完刚好九点。">
+            <img src="assets/img/thumb/img-55.jpg" alt="夜跑" loading="lazy"><span class="ph__cap">夜跑 · 环线</span>
+          </a>
+          <a class="ph" style="aspect-ratio:1" data-lightbox data-gallery="ci" href="javascript:;" data-src="assets/img/full/img-51.jpg" data-title="逆光里的最后一公里" data-meta="2026.11 · 黄昏" data-desc="太阳落到树后面，光线刚好打在身上。">
+            <img src="assets/img/thumb/img-51.jpg" alt="黄昏逆光跑步" loading="lazy"><span class="ph__cap">黄昏 · 最后一公里</span>
+          </a>
+          <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="ci" href="javascript:;" data-src="assets/img/full/img-25.jpg" data-title="跑完的打卡照" data-meta="2026.09 · 公园步道" data-desc="说好只拍一张，结果每个人都要再来一次。">
+            <img src="assets/img/thumb/img-25.jpg" alt="跑后打卡合影" loading="lazy"><span class="ph__cap">跑完 · 打卡照</span>
+          </a>
+          <a class="ph" style="aspect-ratio:3/4" data-lightbox data-gallery="ci" href="javascript:;" data-src="assets/img/full/img-10.jpg" data-title="彩色跑道" data-meta="2026.08 · 雨后" data-desc="下过雨的步道没什么人，红蓝双色标线被冲得更亮。">
+            <img src="assets/img/thumb/img-10.jpg" alt="彩色健身步道" loading="lazy"><span class="ph__cap">路线 · 彩色跑道</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 打卡弹窗 -->
+<div class="modal" id="ciModal">
+  <div class="modal__box">
+    <button class="modal__close" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h3>记录今天的奔跑</h3>
+    <p class="sub">填完就存到你自己的浏览器，不上传。跑走结合、机跑、爬楼都算。</p>
+    <form id="ciForm">
+      <div class="field-row">
+        <div class="field"><label for="ciDate">日期</label><input id="ciDate" type="date"></div>
+        <div class="field"><label for="ciType">类型</label>
+          <select id="ciType">
+            <option>轻松跑</option><option>晨跑</option><option>长距离</option><option>节奏跑</option><option>间歇</option><option>跑走结合</option><option>夜跑</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="ciKm">距离（公里）<i>*</i></label><input id="ciKm" type="number" min="0.1" step="0.1" placeholder="5.0"></div>
+        <div class="field"><label for="ciMin">用时（分钟）<i>*</i></label><input id="ciMin" type="number" min="1" step="1" placeholder="30"></div>
+      </div>
+      <div class="field"><label for="ciNote">今天的感受（可选）</label><textarea id="ciNote" rows="2" placeholder="风很大、腿有点沉，但跑完了"></textarea></div>
+      <button class="btn btn--pink" type="submit" style="width:100%">保存打卡</button>
+      <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0">提示：打卡数据只在本机保存，清理浏览器数据会丢失。</p>
+    </form>
+  </div>
+</div>
+
+<footer id="siteFooter"></footer>
+<button id="toTop" aria-label="返回顶部"></button>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('heatGrid');
+  if (!box) return;
+  var today = new Date();
+  var days = 84;
+  var cells = [];
+  for (var i = days - 1; i >= 0; i--) {
+    var d = new Date(today.getTime() - i * 86400000);
+    var seed = (d.getDate() * 31 + d.getMonth() * 7 + d.getFullYear()) % 100;
+    var lv = 0;
+    if (i === 0) lv = 3;
+    else if (seed < 18) lv = 0;
+    else if (seed < 40) lv = 1;
+    else if (seed < 66) lv = 2;
+    else if (seed < 85) lv = 3;
+    else lv = 4;
+    var cnt = lv === 0 ? 0 : lv * 7 + (seed % 7);
+    cells.push('<i data-l="' + lv + '" title="' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' · ' + cnt + ' 人打卡"></i>');
+  }
+  box.innerHTML = cells.join('');
+})();
+</script>
+</body>
+</html>

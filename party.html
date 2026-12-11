@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑友聚会 · 七七战队</title>
+<meta name="description" content="七七战队的跑后聚餐、公园野餐、节日聚会与生日会。跑完一起吃点什么，是这支队伍真正的黏合剂。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="party.html">
+<div id="progress"></div>
+<header id="siteHeader"></header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">首页</a><span>/</span><span>跑友聚会</span></div>
+      <div class="page-head__row">
+        <div>
+          <h1>跑完之后，<br><em>那顿饭</em>才是重点</h1>
+          <p class="lead">长椅上的苹果、保温桶里的粥、露营桌上的卤味和碰在一起的气泡水。我们把「跑完一起吃点什么」写进了章程。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--pink" href="#album">看聚会相册</a>
+          <a class="btn btn--ghost" href="#rule">聚会怎么组织</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-bottom:clamp(26px,4vw,44px)">
+    <div class="wrap">
+      <div class="kpi-band" data-reveal>
+        <div><b data-count="12">12</b><span>场正式聚会</span></div>
+        <div><b data-count="8">8</b><span>次公园野餐</span></div>
+        <div><b data-count="47">47</b><span>个被吃掉的西瓜</span></div>
+        <div><b data-count="312">312</b><span>串卤味（估算）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 -->
+  <section class="section" style="padding-top:clamp(30px,4vw,50px)">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(24px,5vw,66px);align-items:center">
+        <div data-reveal>
+          <span class="eyebrow">WHY WE EAT</span>
+          <h2 style="font-size:clamp(26px,3.6vw,42px);margin:14px 0 16px;letter-spacing:-.04em">跑步是借口，<br>见面才是<em style="font-style:normal;color:var(--pink)">目的</em></h2>
+          <p style="font-size:15px;color:#332C26">周六长距离跑完，通常还不到八点半。这个时间点回家太早、去公司太怪，于是就坐在公园长椅上，把各自带的早饭摊开——有人带粥，有人带面包，有人只带了一袋苹果。</p>
+          <p style="font-size:15px;color:#332C26">后来这个习惯变成了规矩：长距离拉练必有补给桌，赛后必有聚餐，过节必有一次露营。账单当天 AA，垃圾自己带走，照片发之前先问一句。</p>
+          <div class="quote" style="margin-top:24px">「跑团能不能长久，不看多少人跑得快，<br>看跑完之后还有没有人愿意坐下来。」
+            <cite>—— 后勤组 Momo</cite>
+          </div>
+        </div>
+        <div data-reveal data-delay="1" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="ph" style="aspect-ratio:3/4"><img src="assets/img/thumb/img-11.jpg" alt="聚餐碰杯" loading="lazy"><span class="ph__badge">聚餐</span></div>
+          <div class="ph" style="aspect-ratio:3/4;margin-top:30px"><img src="assets/img/thumb/img-28.jpg" alt="野餐补给" loading="lazy"><span class="ph__badge">野餐</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相册 + 筛选 -->
+  <section class="section" id="album" style="background:var(--paper-2);scroll-margin-top:80px">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div><span class="idx">ALBUM</span><h2>吃过的<em>每一桌</em></h2></div>
+        <p>按类型筛选，点开可以左右翻看同一次聚会的其他照片。</p>
+      </div>
+
+      <div class="filters" data-filter-group data-filter-target="#partyGrid" data-reveal>
+        <button class="chip is-active" data-filter="all">全部 <span>14</span></button>
+        <button class="chip" data-filter="dinner">聚餐 <span>5</span></button>
+        <button class="chip" data-filter="picnic">野餐补给 <span>5</span></button>
+        <button class="chip" data-filter="festival">节日 &amp; 合影 <span>4</span></button>
+      </div>
+
+      <div class="masonry" id="partyGrid" data-gallery="party">
+        <a class="ph" style="aspect-ratio:1" data-cat="dinner" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-11.jpg" data-title="跑后聚餐 · 第一杯" data-meta="2026.09 · 户外聚餐" data-desc="长距离跑完的下午，露营椅围一圈，先碰一杯再动筷子。">
+          <img src="assets/img/thumb/img-11.jpg" alt="聚餐碰杯" loading="lazy"><span class="ph__badge">聚餐</span><span class="ph__cap">跑后聚餐 · 第一杯</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="dinner" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-34.jpg" data-title="红桌上的菜" data-meta="2026.09 · 聚餐" data-desc="油条、卤味、凉拌菜、花生米。跑完 15 公里，这桌菜看起来格外合理。">
+          <img src="assets/img/thumb/img-34.jpg" alt="聚餐菜品" loading="lazy"><span class="ph__badge">聚餐</span><span class="ph__cap">红桌上的菜</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="picnic" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-52.jpg" data-title="长椅上的补给" data-meta="2026.10 · 长距离拉练" data-desc="苹果、鲜橙、酸奶、盒装点心。长椅就是我们的补给站。">
+          <img src="assets/img/thumb/img-52.jpg" alt="长椅补给" loading="lazy"><span class="ph__badge">野餐</span><span class="ph__cap">长椅上的补给</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="picnic" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-28.jpg" data-title="粉色餐布铺开" data-meta="2026.08 · 公园野餐" data-desc="两块粉色餐布铺在草地上，水果和面包摆了一圈。">
+          <img src="assets/img/thumb/img-28.jpg" alt="野餐布置" loading="lazy"><span class="ph__badge">野餐</span><span class="ph__cap">粉色餐布</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="picnic" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-47.jpg" data-title="蹲在地上摆补给" data-meta="2026.08 · 公园" data-desc="每次都有人说「随便吃点」，每次都摆得比谁都整齐。">
+          <img src="assets/img/thumb/img-47.jpg" alt="摆放补给" loading="lazy"><span class="ph__badge">野餐</span><span class="ph__cap">摆补给的人</span>
+        </a>
+        <a class="ph" style="aspect-ratio:1" data-cat="picnic" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-20.jpg" data-title="AD 钙奶碰瓶" data-meta="2026.06 · 补给点" data-desc="成年人的快乐很简单：跑完一瓶 AD 钙奶。">
+          <img src="assets/img/thumb/img-20.jpg" alt="碰瓶" loading="lazy"><span class="ph__badge">野餐</span><span class="ph__cap">AD 钙奶碰瓶</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="picnic" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-26.jpg" data-title="四瓶紫色饮料" data-meta="2026.07 · 公园" data-desc="赞助商送的果冻饮品，四个人举着拍了一张，后来都说太甜。">
+          <img src="assets/img/thumb/img-26.jpg" alt="四人举饮料" loading="lazy"><span class="ph__badge">野餐</span><span class="ph__cap">四瓶紫色饮料</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="dinner" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-15.jpg" data-title="倒满第一杯" data-meta="2026.09 · 聚餐" data-desc="有人负责倒饮料，有人负责拍照，有人负责先吃。">
+          <img src="assets/img/thumb/img-15.jpg" alt="倒饮料" loading="lazy"><span class="ph__badge">聚餐</span><span class="ph__cap">倒满第一杯</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="dinner" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-40.jpg" data-title="卤猪手" data-meta="2026.09 · 聚餐" data-desc="跑完补充胶原蛋白，理论上是这么说的。">
+          <img src="assets/img/thumb/img-40.jpg" alt="卤味" loading="lazy"><span class="ph__badge">聚餐</span><span class="ph__cap">卤猪手</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="festival" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-32.jpg" data-title="步道边的三个人" data-meta="2026.07 · 公园" data-desc="跑完在步道边站了一会儿，比了个耶才散。">
+          <img src="assets/img/thumb/img-32.jpg" alt="三人自拍" loading="lazy"><span class="ph__badge">合影</span><span class="ph__cap">跑完 · 比个耶</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="dinner" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-39.jpg" data-title="桌上的酒盒" data-meta="2026.09 · 聚餐" data-desc="有人带了酒，有人带了笔，最后都摆在了红桌上。">
+          <img src="assets/img/thumb/img-39.jpg" alt="聚餐桌面" loading="lazy"><span class="ph__badge">聚餐</span><span class="ph__cap">桌上 · 酒盒与笔</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="festival" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-07.jpg" data-title="补给桌前的集体合影" data-meta="2026.10 · 拉练补给" data-desc="横幅铺在桌上，大家站在后面，手里还拿着没吃完的水果。">
+          <img src="assets/img/thumb/img-07.jpg" alt="补给桌合影" loading="lazy"><span class="ph__badge">合影</span><span class="ph__cap">补给桌前的合影</span>
+        </a>
+        <a class="ph" style="aspect-ratio:1" data-cat="festival" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-53.jpg" data-title="傍晚的粉色横幅" data-meta="2026.09 · 公园" data-desc="路灯刚亮，天色还没完全暗下去，是拍照最好的十分钟。">
+          <img src="assets/img/thumb/img-53.jpg" alt="傍晚横幅合影" loading="lazy"><span class="ph__badge">合影</span><span class="ph__cap">傍晚的粉色横幅</span>
+        </a>
+        <a class="ph" style="aspect-ratio:3/4" data-cat="festival" data-lightbox data-gallery="party" href="javascript:;" data-src="assets/img/full/img-57.jpg" data-title="两排人，一面旗" data-meta="2026.11 · 拉练" data-desc="十一月的早晨已经有点冷，但没人愿意先回家。">
+          <img src="assets/img/thumb/img-57.jpg" alt="两排人合影" loading="lazy"><span class="ph__badge">合影</span><span class="ph__cap">两排人，一面旗</span>
+        </a>
+      </div>
+      <div data-empty style="display:none;padding:40px 0;text-align:center;color:var(--muted);font-size:14px">这个分类下暂时没有照片。</div>
+    </div>
+  </section>
+
+  <!-- 视频 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(24px,4vw,56px);align-items:center">
+        <div data-reveal>
+          <span class="eyebrow">VIDEO</span>
+          <h2 style="font-size:clamp(24px,3.2vw,38px);margin:12px 0 14px;letter-spacing:-.03em">一段<em style="font-style:normal;color:var(--pink)">傍晚</em>的记录</h2>
+          <p style="font-size:14.5px;color:var(--muted);max-width:440px">太阳快落山，桥上的护栏被照成橙色。有人跑着，有人走着，有人举着手机在后面追。点开看这段 15 秒。</p>
+          <a class="btn btn--ghost btn--sm" href="javascript:;" data-lightbox data-gallery="partyvideo" data-type="video" data-src="assets/video/v4.mp4" data-poster="assets/img/poster/v4.jpg" data-title="傍晚的桥" data-meta="2026.09 · 傍晚" data-desc="跑完在桥上等后面的人，顺手拍了一段。" style="margin-top:16px">播放视频
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </a>
+        </div>
+        <a class="ph" style="aspect-ratio:3/4;max-height:520px" data-lightbox data-gallery="partyvideo" href="javascript:;" data-type="video" data-src="assets/video/v4.mp4" data-poster="assets/img/poster/v4.jpg" data-title="傍晚的桥" data-meta="2026.09 · 傍晚" data-desc="跑完在桥上等后面的人，顺手拍了一段。" data-reveal data-delay="1">
+          <img src="assets/img/poster/v4.jpg" alt="傍晚跑步视频封面" loading="lazy">
+          <span class="ph__play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+          <span class="ph__cap">15 秒 · 竖屏</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 组织规则 -->
+  <section class="section" id="rule" style="background:var(--ink);color:var(--paper);scroll-margin-top:80px">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div><span class="idx">HOW WE DO IT</span><h2 style="color:var(--paper)">聚会<em>怎么组织</em></h2></div>
+        <p style="color:rgba(251,247,241,.55)">三条规则，写在章程第八章里，每次活动都照做。</p>
+      </div>
+      <div class="grid-3">
+        <div data-reveal style="border-top:1px solid rgba(251,247,241,.25);padding-top:20px">
+          <b style="font-size:13px;letter-spacing:.14em;color:var(--pink)">01</b>
+          <h3 style="font-size:21px;margin:10px 0;color:var(--paper)">当天 AA</h3>
+          <p style="font-size:13.5px;color:rgba(251,247,241,.62)">不设公共钱包，不垫付不清账。后勤组记账，48 小时内结清，明细发群里，任何人可查。</p>
+        </div>
+        <div data-reveal data-delay="1" style="border-top:1px solid rgba(251,247,241,.25);padding-top:20px">
+          <b style="font-size:13px;letter-spacing:.14em;color:var(--pink)">02</b>
+          <h3 style="font-size:21px;margin:10px 0;color:var(--paper)">就近、可走路</h3>
+          <p style="font-size:13.5px;color:rgba(251,247,241,.62)">优先选公园附近、步行 15 分钟能到的地方。跑完不洗车、不换乘，穿着运动服就能坐下。</p>
+        </div>
+        <div data-reveal data-delay="2" style="border-top:1px solid rgba(251,247,241,.25);padding-top:20px">
+          <b style="font-size:13px;letter-spacing:.14em;color:var(--pink)">03</b>
+          <h3 style="font-size:21px;margin:10px 0;color:var(--paper)">垃圾带走</h3>
+          <p style="font-size:13.5px;color:rgba(251,247,241,.62)">野餐自带垃圾袋，离开时比来时更干净。这一点写在章程第十六条，比拍照重要。</p>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(30px,4vw,44px);display:flex;gap:18px;flex-wrap:wrap;align-items:center" data-reveal>
+        <a class="btn btn--lime" href="join.html">下次聚会算你一个</a>
+        <a class="link-arrow" href="about.html#c8" style="color:var(--paper);border-color:rgba(251,247,241,.4)">读章程 · 经费与 AA
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="siteFooter"></footer>
+<button id="toTop" aria-label="返回顶部"></button>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系我们 · 加入七七战队</title>
+<meta name="description" content="加入七七战队的四种方式：填写申请、加队长微信、直接来集合点。活动时间、集合位置、新人常见问题与安全声明。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="join.html">
+<div id="progress"></div>
+<header id="siteHeader"></header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">首页</a><span>/</span><span>加入我们</span></div>
+      <div class="page-head__row">
+        <div>
+          <h1>下周六早上七点，<br><em>公园东门</em>见。</h1>
+          <p class="lead">不用跑得快，能来就行。第一次跟跑不用报名，找举粉色队旗的人报到；也可以先填个表，队长会加你进群。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--pink" href="#apply">填写加入申请</a>
+          <a class="btn btn--ghost" href="#contact">直接联系队长</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="section--tight" style="padding-bottom:clamp(30px,4vw,50px)">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)" data-reveal>
+        <div style="background:var(--paper);padding:22px 20px">
+          <b style="font-size:12px;letter-spacing:.14em;color:var(--pink)">STEP 01</b>
+          <h3 style="font-size:18px;margin:10px 0 6px">填表 / 加微信</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0">留下昵称、微信和大概的跑量，方便分组。</p>
+        </div>
+        <div style="background:var(--paper);padding:22px 20px">
+          <b style="font-size:12px;letter-spacing:.14em;color:var(--pink)">STEP 02</b>
+          <h3 style="font-size:18px;margin:10px 0 6px">进群看通知</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0">每周活动时间、路线、天气取消都会在群里发。</p>
+        </div>
+        <div style="background:var(--paper);padding:22px 20px">
+          <b style="font-size:12px;letter-spacing:.14em;color:var(--pink)">STEP 03</b>
+          <h3 style="font-size:18px;margin:10px 0 6px">来跑第一次</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0">提前 10 分钟到，跟 7'30" 组，收队一直在你后面。</p>
+        </div>
+        <div style="background:var(--paper);padding:22px 20px">
+          <b style="font-size:12px;letter-spacing:.14em;color:var(--pink)">STEP 04</b>
+          <h3 style="font-size:18px;margin:10px 0 6px">找到你的组</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0">跑两次就知道自己该跟哪档配速，不用勉强。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 表格 + 申请表单 -->
+  <section class="section" id="apply" style="padding-top:clamp(30px,4vw,46px);scroll-margin-top:80px">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(24px,5vw,64px);align-items:start">
+        <div data-reveal>
+          <span class="eyebrow">APPLY</span>
+          <h2 style="font-size:clamp(26px,3.4vw,40px);margin:12px 0 10px;letter-spacing:-.03em">加入<em style="font-style:normal;color:var(--pink)">申请</em></h2>
+          <p style="font-size:13.5px;color:var(--muted);max-width:420px">填完点提交即可。队长会在 24 小时内加你微信，拉你进群。</p>
+
+          <form data-form style="margin-top:22px;background:#fff;border:1px solid var(--line);padding:clamp(18px,3vw,26px)">
+            <div class="field-row">
+              <div class="field"><label for="jName">昵称 <i>*</i></label><input id="jName" data-require placeholder="怎么称呼你"><span class="err">请填写昵称</span></div>
+              <div class="field"><label for="jWx">微信号 <i>*</i></label><input id="jWx" data-require placeholder="方便队长加你"><span class="err">请填写微信号</span></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="jAge">跑龄</label>
+                <select id="jAge">
+                  <option>还没开始跑</option><option>半年以内</option><option>1–2 年</option><option>3 年以上</option>
+                </select>
+              </div>
+              <div class="field"><label for="jKm">每周跑量</label>
+                <select id="jKm">
+                  <option>0–10 公里</option><option>10–25 公里</option><option>25–50 公里</option><option>50 公里以上</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="jGroup">想跟哪一组</label>
+              <select id="jGroup">
+                <option>还不确定，先跟 7'30" 组</option><option>6'30" 组（有基础）</option><option>7'00" 组</option><option>7'30" 以上 / 跑走结合</option><option>只想参加聚会和拍照</option>
+              </select>
+            </div>
+            <div class="field"><label for="jNote">想说的话（可选）</label><textarea id="jNote" rows="3" placeholder="比如：想找个能坚持下去的搭子"></textarea></div>
+            <div class="field">
+              <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;letter-spacing:0;font-size:13px;line-height:1.6">
+                <input type="checkbox" id="jAgree" data-require style="width:16px;height:16px;margin-top:3px;flex:none">
+                <span>我已阅读并同意《跑团章程》中的安全与 AA 约定，确认自身健康状况适合参加跑步活动。<i style="color:var(--pink)">*</i></span>
+              </label>
+              <span class="err">请勾选同意后再提交</span>
+            </div>
+            <div class="form-actions" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <button class="btn btn--pink" type="submit">提交申请</button>
+              <span style="font-size:11.5px;color:var(--muted)">通常 24 小时内回复</span>
+            </div>
+            <div data-success style="display:none;padding:18px 0">
+              <div style="width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;margin-bottom:14px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M4 12.5l5 5L20 6.5"/></svg>
+              </div>
+              <h3 style="font-size:22px;margin-bottom:8px">收到了，谢谢你愿意来。</h3>
+              <p style="font-size:14px;color:var(--muted);margin-bottom:16px">队长会在 24 小时内加你微信。等不及的话，直接扫下面的群码，或者周六早上七点来公园东门——找举粉色队旗的人就行。</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a class="btn btn--sm btn--ghost" href="about.html#charter">先读读章程</a>
+                <a class="btn btn--sm" href="checkin.html">看看大家的打卡</a>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div data-reveal data-delay="1">
+          <div style="border:1px solid var(--line);padding:clamp(20px,3vw,28px);background:var(--paper-2)">
+            <span class="eyebrow">SCHEDULE</span>
+            <h3 style="font-size:21px;margin:12px 0 16px">固定活动时间</h3>
+            <div style="border-top:1px solid var(--line-strong)">
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><b>周二 6:30</b><span style="color:var(--muted)">公园东门 · 轻松跑 5–8 km</span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><b>周四 6:30</b><span style="color:var(--muted)">公园东门 · 节奏跑 + 核心</span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><b>周六 7:00</b><span style="color:var(--muted)">江岸步道 · 长距离 10–15 km</span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:13.5px"><b>周五 20:00（夏）</b><span style="color:var(--muted)">公园环线 · 夜跑 5 km</span></div>
+            </div>
+          </div>
+
+          <div class="ph" style="aspect-ratio:4/3;margin-top:14px">
+            <img src="assets/img/thumb/img-10.jpg" alt="彩色健身步道" loading="lazy">
+            <span class="ph__badge">集合点 · 彩色跑道起点</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">认准地面红蓝双色标线的起点，旁边有一排长椅，就是我们平时存包和补给的地方。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section class="section" id="contact" style="background:var(--ink);color:var(--paper);scroll-margin-top:80px">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div><span class="idx">CONTACT</span><h2 style="color:var(--paper)">找到<em>我们</em></h2></div>
+        <p style="color:rgba(251,247,241,.55)">微信最快，其次是周六早上直接来。邮箱偶尔看，急事请打电话。</p>
+      </div>
+
+      <div class="contact-grid" style="display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:start">
+        <div data-reveal>
+          <div style="border-top:1px solid rgba(251,247,241,.22);padding:18px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+            <div>
+              <b style="display:block;font-size:11px;letter-spacing:.16em;color:rgba(251,247,241,.45);margin-bottom:5px">队长微信</b>
+              <span style="font-size:19px;font-weight:800">77zhandui</span>
+            </div>
+            <button class="btn btn--sm" data-copy="77zhandui" style="background:transparent;border-color:rgba(251,247,241,.4);color:#fbf7f1">复制微信号</button>
+          </div>
+          <div style="border-top:1px solid rgba(251,247,241,.22);padding:18px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+            <div>
+              <b style="display:block;font-size:11px;letter-spacing:.16em;color:rgba(251,247,241,.45);margin-bottom:5px">邮箱</b>
+              <span style="font-size:17px;font-weight:700">77zhandui@163.com</span>
+            </div>
+            <button class="btn btn--sm" data-copy="77zhandui@163.com" style="background:transparent;border-color:rgba(251,247,241,.4);color:#fbf7f1">复制邮箱</button>
+          </div>
+          <div style="border-top:1px solid rgba(251,247,241,.22);padding:18px 0">
+            <b style="display:block;font-size:11px;letter-spacing:.16em;color:rgba(251,247,241,.45);margin-bottom:5px">集合地点</b>
+            <span style="font-size:15px">城市公园东门 · 彩色跑道起点（长椅旁）</span>
+          </div>
+          <div style="border-top:1px solid rgba(251,247,241,.22);padding:18px 0">
+            <b style="display:block;font-size:11px;letter-spacing:.16em;color:rgba(251,247,241,.45);margin-bottom:5px">小红书 / 抖音</b>
+            <span style="font-size:15px">搜索「七七战队」· 每周更新活动视频</span>
+          </div>
+          <div class="notice" style="background:rgba(251,247,241,.06);border-left-color:var(--lime);color:rgba(251,247,241,.7);margin-top:10px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+            <div>微信群二维码每 7 天更新一次；过期或扫码失败，直接到集合点找举粉色队旗的人。</div>
+          </div>
+        </div>
+
+        <div data-reveal data-delay="1">
+          <div style="background:#FBF7F1;border:1px solid rgba(251,247,241,.25);padding:20px;text-align:center;color:var(--ink)">
+            <img src="assets/img/qr/join-qr.png" alt="七七战队微信群二维码" style="width:176px;height:176px;max-width:100%;margin:0 auto 14px;border-radius:2px;display:block">
+            <b style="display:block;font-size:15px;margin-bottom:5px">扫码加入跑团群</b>
+            <p style="font-size:12px;color:#5A514A;margin:0;line-height:1.75">群二维码 12 月 18 日前有效，过期请加队长微信。</p>
+          </div>
+          <a class="btn btn--lime" href="#apply" style="width:100%;margin-top:14px">还是先填个表吧</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="scroll-margin-top:80px">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(24px,5vw,64px);align-items:start">
+        <div data-reveal>
+          <span class="eyebrow">FAQ</span>
+          <h2 style="font-size:clamp(26px,3.4vw,40px);margin:12px 0 12px;letter-spacing:-.03em">新人<em style="font-style:normal;color:var(--pink)">常见问题</em></h2>
+          <p style="font-size:14px;color:var(--muted);max-width:400px">第一次来之前，大家问得最多的几个问题。还有别的疑问，直接加微信问队长。</p>
+          <div class="ph" style="aspect-ratio:4/3;margin-top:20px">
+            <img src="assets/img/thumb/img-50.jpg" alt="林荫道上的跑友" loading="lazy">
+            <span class="ph__badge">第一次来 · 有人陪你</span>
+          </div>
+        </div>
+
+        <div class="acc" data-reveal data-delay="1">
+          <div class="acc__item is-open">
+            <button class="acc__btn" aria-expanded="true">我跑得很慢，会不会拖后腿？
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="acc__panel"><div>不会。我们分了 6'30"、7'00"、7'30" 以上三档，还有跑走结合组，每组都有收队。跑不动就走，走完也算完成。队里第一次来的人，基本都是跟着收队回来的。</div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" aria-expanded="false">第一次来需要准备什么？
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="acc__panel"><div>一双合脚的跑鞋、速干衣裤、水。夏天带毛巾，冬天加一件防风外套。存包和补给我们准备，不用带钱。提前 10 分钟到，先做热身。</div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" aria-expanded="false">需要交会费吗？
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="acc__panel"><div>不收固定会费。日常补给由队内自愿赞助或活动结余支出，账目每月公示。聚餐、露营、参赛报名一律 AA，当天结清。</div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" aria-expanded="false">下雨天还跑吗？
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="acc__panel"><div>小雨照跑，雷雨、大风、空气质量指数超过 200、路面结冰时取消或改室内。活动前 2 小时会在群里通知，以群消息为准。</div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" aria-expanded="false">可以只参加聚会、不跑步吗？
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="acc__panel"><div>可以，但聚会通常安排在跑完之后。你也可以来集合点帮忙看包、拍照、发补给——队里的摄影和后勤就是这么来的。</div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" aria-expanded="false">能带孩子或宠物一起吗？
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="acc__panel"><div>公园步道允许，但请全程自行看护，不影响其他跑者，并清理宠物粪便。集体拉练和参赛不建议带，安全和配速都不好协调。</div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" aria-expanded="false">受伤了怎么办？队里有医生吗？
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="acc__panel"><div>安全组有急救包和基本包扎能力，队里有一位骨科医生可以给初步建议，但不能替代门诊。持续疼痛、肿胀、夜间痛，请直接去医院。队内原则是「疼就停」，不鼓励带伤硬撑。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="siteFooter"></footer>
+<button id="toTop" aria-label="返回顶部"></button>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

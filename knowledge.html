@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑步知识专区 · 七七战队</title>
+<meta name="description" content="七七战队跑步知识专区：呼吸节奏、心率区间、防伤、配速、热身拉伸、恢复、跑鞋选择与新手计划，内容附资料来源。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="knowledge.html">
+<div id="progress"></div>
+<header id="siteHeader"></header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">首页</a><span>/</span><span>跑步知识专区</span></div>
+      <div class="page-head__row">
+        <div>
+          <h1>跑得久，<br>先<em>跑得对</em></h1>
+          <p class="lead">呼吸、心率、防伤、配速、热身与恢复——队里踩过的坑，整理成能直接用的文章。每篇都标了资料来源。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--pink" href="checkin.html#tools">配速 / 心率计算器</a>
+          <a class="btn btn--ghost" href="join.html#faq">新人常见问题</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(22px,3vw,36px)">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:22px" data-reveal>
+        <div style="position:relative;flex:1;min-width:240px;max-width:380px">
+          <input id="kSearch" type="search" placeholder="搜索：呼吸、心率、膝盖、配速…" aria-label="搜索文章"
+            style="width:100%;padding:12px 16px 12px 42px;border:1px solid var(--line-strong);border-radius:100px;background:#fff;font-family:inherit;font-size:14px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted)">共 <b id="kCount" style="color:var(--ink)">10</b> 篇 · 每篇附参考来源</span>
+      </div>
+
+      <div class="filters" id="kFilters" data-reveal></div>
+
+      <div class="grid-3" id="kGrid"></div>
+      <div id="kEmpty" style="display:none;padding:50px 0;text-align:center;color:var(--muted);font-size:14px">
+        没有找到相关文章，换个关键词试试，比如「心率」「膝盖」「热身」。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper-2);padding-top:clamp(40px,6vw,70px)">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(24px,4vw,60px);align-items:center">
+        <div data-reveal>
+          <span class="eyebrow">READING NOTE</span>
+          <h2 style="font-size:clamp(24px,3.2vw,38px);margin:12px 0 14px;letter-spacing:-.03em">关于这些<em style="font-style:normal;color:var(--pink)">内容</em></h2>
+          <p style="font-size:14.5px;color:#332C26">这些文章由队员整理自公开的运动医学、跑步科普与协会指南，结合队内实际经验改写，目的是让大家跑得安全一点、明白一点。每篇末尾都列了参考来源，方便你回到原文核对。</p>
+          <p style="font-size:14.5px;color:#332C26">它们不能替代医生的诊断。出现持续疼痛、胸闷、眩晕、心悸等情况，请停止运动并及时就医。</p>
+          <div class="notice" style="margin-top:20px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+            <div>如果你有更靠谱的资料或不同的经验，欢迎在群里发出来，我们会更新到对应文章里。</div>
+          </div>
+        </div>
+        <div data-reveal data-delay="1" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="ph" style="aspect-ratio:3/4"><img src="assets/img/thumb/img-59.jpg" alt="跑后拉伸" loading="lazy"></div>
+          <div class="ph" style="aspect-ratio:3/4;margin-top:26px"><img src="assets/img/thumb/img-18.jpg" alt="晨跑逆光" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="siteFooter"></footer>
+<button id="toTop" aria-label="返回顶部"></button>
+<script src="assets/js/knowledge-data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var list = window.ARTICLES || [];
+  var cats = window.ARTICLE_CATS || [{ id: "all", label: "全部" }];
+  var grid = document.getElementById("kGrid");
+  var filters = document.getElementById("kFilters");
+  var search = document.getElementById("kSearch");
+  var empty = document.getElementById("kEmpty");
+  var count = document.getElementById("kCount");
+  var active = "all";
+
+  function card(a) {
+    return '<a class="card" href="article.html?id=' + a.id + '" data-reveal>' +
+      '<div class="card__img"><img src="assets/img/thumb/img-' + (a.img < 10 ? "0" + a.img : a.img) + '.jpg" alt="' + a.title + '" loading="lazy"></div>' +
+      '<div class="card__body">' +
+        '<div class="card__meta">' + a.catLabel + " · " + a.read + "</div>" +
+        "<h3>" + a.title + "</h3>" +
+        "<p>" + a.excerpt + "</p>" +
+      "</div></a>";
+  }
+
+  function render() {
+    var q = (search.value || "").trim().toLowerCase();
+    var shown = list.filter(function (a) {
+      var okCat = active === "all" || a.cat === active;
+      var hay = (a.title + a.excerpt + a.catLabel + a.intro).toLowerCase();
+      return okCat && (!q || hay.indexOf(q) > -1);
+    });
+    var utility = "";
+    if (active === "all" && !q) {
+      utility =
+        '<a class="card" href="checkin.html#tools" style="background:var(--ink);color:var(--paper);border-color:var(--ink)">' +
+          '<div class="card__body" style="padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:326px">' +
+            '<div><span style="font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--lime)">TOOLS</span>' +
+            '<h3 style="color:var(--paper);margin:12px 0 8px">配速 / 心率<br>计算器</h3>' +
+            '<p style="color:rgba(251,247,241,.6)">输入距离和用时，算出配速与预测成绩；按年龄看五个心率区间。</p></div>' +
+            '<span style="margin-top:22px;font-size:13px;font-weight:700;color:var(--pink)">打开工具 →</span>' +
+          "</div></a>" +
+        '<a class="card" href="join.html#contact" style="background:var(--paper-2)">' +
+          '<div class="card__body" style="padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:326px">' +
+            '<div><span style="font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--pink)">ASK US</span>' +
+            '<h3 style="margin:12px 0 8px">还有问题？<br>直接问队长</h3>' +
+            '<p>训练、装备、伤痛、第一次参赛，群里每天都有人回答。</p></div>' +
+            '<span style="margin-top:22px;font-size:13px;font-weight:700;color:var(--pink)">加微信 →</span>' +
+          "</div></a>";
+    }
+    grid.innerHTML = shown.map(card).join("") + utility;
+    empty.style.display = shown.length ? "none" : "block";
+    count.textContent = shown.length;
+    grid.querySelectorAll("[data-reveal]").forEach(function (el, i) {
+      el.style.transitionDelay = (i % 3) * 0.06 + "s";
+      requestAnimationFrame(function () { el.classList.add("is-in"); });
+    });
+  }
+
+  filters.innerHTML = cats.map(function (c) {
+    var n = c.id === "all" ? list.length : list.filter(function (a) { return a.cat === c.id; }).length;
+    return '<button class="chip' + (c.id === "all" ? " is-active" : "") + '" data-kcat="' + c.id + '">' +
+      c.label + " <span>" + n + "</span></button>";
+  }).join("");
+
+  filters.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-kcat]");
+    if (!b) return;
+    active = b.getAttribute("data-kcat");
+    filters.querySelectorAll("[data-kcat]").forEach(function (x) {
+      x.classList.toggle("is-active", x === b);
+    });
+    render();
+  });
+  search.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

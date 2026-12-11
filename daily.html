@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日常跑步 · 时间线 · 七七战队</title>
+<meta name="description" content="七七战队日常跑步时间线：按日期倒序记录每一次晨跑、长距离与夜跑，点开可逐张浏览现场照片与视频。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* ---- 日常时间线（本页专用） ---- */
+  .months{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(22px,3vw,36px)}
+  .months a{padding:7px 14px;border:1px solid var(--line-strong);border-radius:100px;font-size:12px;font-weight:700;transition:.2s}
+  .months a:hover{border-color:var(--pink);color:var(--pink)}
+
+  .day{display:grid;grid-template-columns:132px 1fr;gap:clamp(16px,3vw,42px);padding:clamp(24px,4vw,44px) 0;border-top:1px solid var(--line)}
+  .day:last-of-type{padding-bottom:6px}
+  .day__date{position:relative}
+  .day__date b{display:block;font-size:clamp(38px,4.6vw,56px);font-weight:900;letter-spacing:-.05em;line-height:1}
+  .day__date span{display:block;margin-top:7px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+  .day__date em{display:block;font-style:normal;margin-top:4px;font-size:11px;color:var(--pink);font-weight:800;letter-spacing:.1em}
+  .day__head h3{font-size:clamp(19px,2.2vw,24px);letter-spacing:-.02em}
+  .day__head .facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .day__head .facts span{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--ink-2);background:var(--paper-2);padding:5px 10px;border-radius:100px}
+  .day__head .facts span:first-child{background:var(--pink);color:#fff}
+  .day__head p{font-size:13.5px;color:var(--muted);max-width:640px;margin:0 0 16px}
+  .day__photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .day__photos .ph{aspect-ratio:1/1}
+  .day__more{margin-top:12px;font-size:12px;color:var(--muted)}
+  @media(max-width:720px){
+    .day{grid-template-columns:1fr;gap:12px;padding:22px 0}
+    .day__date{display:flex;align-items:baseline;gap:10px}
+    .day__date b{font-size:30px}
+    .day__date span,.day__date em{margin-top:0}
+    .day__photos{grid-template-columns:repeat(3,1fr);gap:8px}
+  }
+</style>
+</head>
+<body data-page="daily.html">
+<div id="progress"></div>
+<header id="siteHeader"></header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">首页</a><span>/</span><span>日常跑步 · 时间线</span></div>
+      <div class="page-head__row">
+        <div>
+          <h1>我们的<em>每一次</em><br>日常跑步</h1>
+          <p class="lead">按日期倒序，最近一次排在最上面。每一张照片都可以点开放大，左右键或箭头可以连续翻看。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--pink" href="#tl">开始往下翻</a>
+          <a class="btn btn--ghost" href="checkin.html">看打卡榜单</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-bottom:clamp(26px,4vw,44px)">
+    <div class="wrap">
+      <div class="kpi-band" data-reveal>
+        <div><b data-count="156">156</b><span>次记录在案的团跑</span></div>
+        <div><b data-count="42">42</b><span>张本页可翻看的照片</span></div>
+        <div><b data-count="4">4</b><span>段现场视频</span></div>
+        <div><b data-count="312">312</b><span>天的时间跨度</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tl" style="padding-top:clamp(30px,4vw,50px);scroll-margin-top:80px">
+    <div class="wrap">
+      <nav class="months" data-reveal aria-label="按月跳转">
+        <a href="#m12">2026.12</a><a href="#m11">2026.11</a><a href="#m10">2026.10</a><a href="#m09">2026.09</a><a href="#m08">2026.08</a><a href="#m07">2026.07</a><a href="#m06">2026.06</a><a href="#m05">2026.05</a>
+      </nav>
+
+      <!-- 12 月 -->
+      <div class="day" id="m12" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>05</b><span>2026.12 · 周六</span><em>长距离</em></div>
+        <div class="day__head">
+          <h3>冬训第一课 · 15 km 江岸折返</h3>
+          <div class="facts"><span>15.2 km</span><span>7'42" 均配</span><span>3 °C</span><span>21 人</span></div>
+          <p>入冬后的第一次长距离。手套和薄帽比外套管用，折返点的补给换成了热豆浆。跑完木栈道上一层薄霜，拉伸的时候呼出的气都是白的。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-44.jpg" data-title="木栈道上的晨光" data-meta="2026.12.05 · 长距离途中" data-desc="太阳刚过树梢，木栈道上有一点潮气，踩上去有回声。">
+              <img src="assets/img/thumb/img-44.jpg" alt="木栈道晨光" loading="lazy"><span class="ph__cap">途中 · 木栈道</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-59.jpg" data-title="跑完的拉伸" data-meta="2026.12.05 · 折返点" data-desc="小腿搭在栈道扶手上压一压，冬天不拉伸，第二天会知道厉害。">
+              <img src="assets/img/thumb/img-59.jpg" alt="跑后拉伸" loading="lazy"><span class="ph__cap">跑后 · 拉伸</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-30.jpg" data-title="落叶铺满的步道" data-meta="2026.12.05 · 公园北段" data-desc="12 月的落叶还没被清走，一个人跑的时候能听见自己的脚步声。">
+              <img src="assets/img/thumb/img-30.jpg" alt="落叶步道" loading="lazy"><span class="ph__cap">北段 · 落叶</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-29.jpg" data-title="秋意未尽的步道" data-meta="2026.12.05 · 公园环路" data-desc="最后三公里，三个人把配速压住聊天，等最后一位回来。">
+              <img src="assets/img/thumb/img-29.jpg" alt="步道三人" loading="lazy"><span class="ph__cap">收队 · 最后三公里</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 月 -->
+      <div class="day" id="m11" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>28</b><span>2026.11 · 周六</span><em>长距离</em></div>
+        <div class="day__head">
+          <h3>秋末最后一趟长距离</h3>
+          <div class="facts"><span>14 km</span><span>7'18" 均配</span><span>9 °C</span><span>18 人</span></div>
+          <p>树叶开始大面积落的那一周。逆光下整条步道是金色的，拍照耽误了十分钟，没人催。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-17.jpg" data-title="逆光里的金色步道" data-meta="2026.11.28 · 公园环路" data-desc="光从树缝里斜下来，那一段所有人都放慢了脚步，不全是累的。">
+              <img src="assets/img/thumb/img-17.jpg" alt="逆光步道" loading="lazy"><span class="ph__cap">途中 · 逆光</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-36.jpg" data-title="高架桥下的四个人" data-meta="2026.11.28 · 北段折返" data-desc="过了高架桥就是折返点，也是全程最凉快的一段。">
+              <img src="assets/img/thumb/img-36.jpg" alt="高架桥下" loading="lazy"><span class="ph__cap">折返 · 高架桥</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-29.jpg" data-title="秋日步道上的三个人" data-meta="2026.11.28 · 环路" data-desc="停下来等后面的人，顺便拍了一张。">
+              <img src="assets/img/thumb/img-29.jpg" alt="秋日三人" loading="lazy"><span class="ph__cap">等待 · 三人</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-reveal>
+        <div class="day__date"><b>21</b><span>2026.11 · 周五</span><em>夜跑</em></div>
+        <div class="day__head">
+          <h3>路灯亮起来之后的五公里</h3>
+          <div class="facts"><span>5.1 km</span><span>8'05" 均配</span><span>6 °C</span><span>9 人</span></div>
+          <p>夏天结束前的夜跑传统延续到了冬天。五公里环线，跑完刚好九点，便利店买热的关东煮。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-55.jpg" data-title="夜跑的背影" data-meta="2026.11.21 · 环线" data-desc="路灯一盏一盏往后退，跑在最前面的是今晚的领跑。">
+              <img src="assets/img/thumb/img-55.jpg" alt="夜跑背影" loading="lazy"><span class="ph__cap">环线 · 夜跑</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-type="video" data-src="assets/video/v7.mp4" data-poster="assets/img/poster/v7.jpg" data-title="路灯下的十秒" data-meta="2026.11.21 · 夜跑视频" data-desc="第三公里处拍的，晃得厉害，但路灯的样子是真的。">
+              <img src="assets/img/poster/v7.jpg" alt="夜跑视频封面" loading="lazy">
+              <span class="ph__play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+              <span class="ph__cap">视频 · 10 秒</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-reveal>
+        <div class="day__date"><b>14</b><span>2026.11 · 周六</span><em>长距离</em></div>
+        <div class="day__head">
+          <h3>长距离 + 补给桌的周六</h3>
+          <div class="facts"><span>12 km</span><span>7'30" 均配</span><span>11 °C</span><span>16 人</span></div>
+          <p>后勤组把补给摆在了折返点的长椅上。跑完的人先冲向苹果，然后才想起来合影。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-57.jpg" data-title="补给桌前的两排人" data-meta="2026.11.14 · 折返点" data-desc="横幅铺在桌上，每个人手里还拿着没吃完的水果。">
+              <img src="assets/img/thumb/img-57.jpg" alt="补给桌合影" loading="lazy"><span class="ph__cap">折返点 · 合影</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-53.jpg" data-title="傍晚的粉色横幅" data-meta="2026.11.14 · 收队后" data-desc="等到路灯亮起来才拍的一张，横幅的粉和天色的橙撞在一起。">
+              <img src="assets/img/thumb/img-53.jpg" alt="傍晚横幅" loading="lazy"><span class="ph__cap">收队 · 傍晚</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-reveal>
+        <div class="day__date"><b>07</b><span>2026.11 · 周六</span><em>赛前减量</em></div>
+        <div class="day__head">
+          <h3>全马赛前，最后一次慢跑</h3>
+          <div class="facts"><span>6 km</span><span>8'20" 均配</span><span>13 °C</span><span>5 人</span></div>
+          <p>下周就是全马，这一周只跑轻松配速。两个人第一次跑全马，嘴上说没事，照片里全是紧张。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-52.jpg" data-title="长椅上的补给" data-meta="2026.11.07 · 公园" data-desc="苹果、鲜橙、酸奶。赛前的补给就是日常这一套，没有特殊的。">
+              <img src="assets/img/thumb/img-52.jpg" alt="长椅补给" loading="lazy"><span class="ph__cap">赛前 · 补给</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-58.jpg" data-title="自拍压压惊" data-meta="2026.11.07 · 步道边" data-desc="首马选手的赛前自拍，笑得比平时僵硬一点。">
+              <img src="assets/img/thumb/img-58.jpg" alt="赛前自拍" loading="lazy"><span class="ph__cap">赛前 · 自拍</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 月 -->
+      <div class="day" id="m10" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>31</b><span>2026.10 · 周六</span><em>拉练</em></div>
+        <div class="day__head">
+          <h3>赛前 15 km 拉练</h3>
+          <div class="facts"><span>15 km</span><span>7'50" 均配</span><span>12 °C</span><span>15 人</span></div>
+          <p>比赛前两周的最后一次长距离，配速放慢 20 秒，全程聊天。跑完在路边举旗拍了合影。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-35.jpg" data-title="彩色标线上的五个人" data-meta="2026.10.31 · 环路" data-desc="红蓝双色标线是这条路线最好认的标志。">
+              <img src="assets/img/thumb/img-35.jpg" alt="彩色步道五人" loading="lazy"><span class="ph__cap">环路 · 彩色标线</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-54.jpg" data-title="弯道迎面而来的配速组" data-meta="2026.10.31 · 彩色跑道" data-desc="摄影组永远蹲在同一个弯道，等大家跑过来。">
+              <img src="assets/img/thumb/img-54.jpg" alt="弯道迎面" loading="lazy"><span class="ph__cap">弯道 · 迎面</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-reveal>
+        <div class="day__date"><b>24</b><span>2026.10 · 周四</span><em>节奏跑</em></div>
+        <div class="day__head">
+          <h3>操场的节奏课</h3>
+          <div class="facts"><span>8 km</span><span>6'55" 均配</span><span>14 °C</span><span>11 人</span></div>
+          <p>刷圈最枯燥，但也最容易把配速跑稳。串旗被风吹得很响，一圈 400 米，一共 20 圈。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-03.jpg" data-title="田径场的一圈" data-meta="2026.10.24 · 场地训练" data-desc="串旗、塑胶道和足球场草坪，节奏跑的固定背景。">
+              <img src="assets/img/thumb/img-03.jpg" alt="田径场跑步" loading="lazy"><span class="ph__cap">场地 · 刷圈</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-38.jpg" data-title="空顶帽下的第三公里" data-meta="2026.10.24 · 场地" data-desc="秋天白天变短，训练挪到了上午。">
+              <img src="assets/img/thumb/img-38.jpg" alt="跑者背影" loading="lazy"><span class="ph__cap">途中 · 第三公里</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-reveal>
+        <div class="day__date"><b>17</b><span>2026.10 · 周六</span><em>长距离</em></div>
+        <div class="day__head">
+          <h3>江岸长距离，风有点大</h3>
+          <div class="facts"><span>13 km</span><span>7'36" 均配</span><span>10 °C</span><span>13 人</span></div>
+          <p>去程逆风，回程顺风，大家都学乖了：不在去程较劲。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-16.jpg" data-title="滨江步道的三位跑者" data-meta="2026.10.17 · 滨江" data-desc="芦苇已经黄了，护栏外的江面很平。">
+              <img src="assets/img/thumb/img-16.jpg" alt="滨江跑步" loading="lazy"><span class="ph__cap">滨江 · 三人</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-13.jpg" data-title="并排聊天的两公里" data-meta="2026.10.17 · 滨江" data-desc="配速一样的时候，并排跑最省力，也最适合聊天。">
+              <img src="assets/img/thumb/img-13.jpg" alt="并排跑步" loading="lazy"><span class="ph__cap">并排 · 两公里</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 月 -->
+      <div class="day" id="m09" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>26</b><span>2026.09 · 周六</span><em>团跑</em></div>
+        <div class="day__head">
+          <h3>入秋团跑，草还绿着</h3>
+          <div class="facts"><span>10 km</span><span>7'44" 均配</span><span>19 °C</span><span>19 人</span></div>
+          <p>夏天最热的时候过去了，跑量最大的一周。垂柳那一段拍了照，草还是绿的。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-27.jpg" data-title="草坪旁的五个背影" data-meta="2026.09.26 · 公园环路" data-desc="夏天草长得最旺的时候，步道两边全是绿色。">
+              <img src="assets/img/thumb/img-27.jpg" alt="草坪旁跑步" loading="lazy"><span class="ph__cap">环路 · 五人</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-42.jpg" data-title="荧光黄的配速组" data-meta="2026.09.26 · 林间步道" data-desc="五个人，四件荧光黄，秋天穿亮色是规矩也是安全。">
+              <img src="assets/img/thumb/img-42.jpg" alt="荧光黄跑者" loading="lazy"><span class="ph__cap">林间 · 配速组</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-reveal>
+        <div class="day__date"><b>12</b><span>2026.09 · 周四</span><em>晨跑</em></div>
+        <div class="day__head">
+          <h3>六点半的晨跑</h3>
+          <div class="facts"><span>6.4 km</span><span>7'58" 均配</span><span>21 °C</span><span>8 人</span></div>
+          <p>天刚亮就出门的那批人。跑到一半被摄影组叫住，顺手比了个大拇指。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-09.jpg" data-title="竖个大拇指" data-meta="2026.09.12 · 途中" data-desc="跑到一半被叫住拍照，第一反应就是比个赞。">
+              <img src="assets/img/thumb/img-09.jpg" alt="跑步竖拇指" loading="lazy"><span class="ph__cap">途中 · 比个赞</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-01.jpg" data-title="林荫道上的配速组" data-meta="2026.09.12 · 公园" data-desc="六点半的公园还没什么人，前面那组已经跑出去一百米了。">
+              <img src="assets/img/thumb/img-01.jpg" alt="林荫道跑步" loading="lazy"><span class="ph__cap">林荫 · 配速组</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 月 -->
+      <div class="day" id="m08" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>22</b><span>2026.08 · 周六</span><em>长距离</em></div>
+        <div class="day__head">
+          <h3>夏天，早六点的大部队</h3>
+          <div class="facts"><span>11 km</span><span>8'12" 均配</span><span>26 °C</span><span>24 人</span></div>
+          <p>七月流汗、八月照跑。只能六点出发，七点半收队，再晚就太晒了。人最多的一次，前后加起来二十多个。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-56.jpg" data-title="迎面跑来的大部队" data-meta="2026.08.22 · 彩色跑道" data-desc="二十多个人的队伍，从弯道那头迎面过来。">
+              <img src="assets/img/thumb/img-56.jpg" alt="大部队跑步" loading="lazy"><span class="ph__cap">弯道 · 大部队</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-50.jpg" data-title="林荫道上的七个人" data-meta="2026.08.22 · 公园" data-desc="夏天最凉快的一段路，树荫底下能降两度。">
+              <img src="assets/img/thumb/img-50.jpg" alt="七人合影" loading="lazy"><span class="ph__cap">林荫 · 七人</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-type="video" data-src="assets/video/v6.mp4" data-poster="assets/img/poster/v6.jpg" data-title="分屏：跑步与台阶" data-meta="2026.08.22 · 周末流程" data-desc="跑完步再去爬台阶，是她固定的周末流程。上下分屏各拍一段。">
+              <img src="assets/img/poster/v6.jpg" alt="分屏视频封面" loading="lazy">
+              <span class="ph__play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+              <span class="ph__cap">视频 · 15 秒</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 月 -->
+      <div class="day" id="m07" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>31</b><span>2026.07 · 周五</span><em>夜跑</em></div>
+        <div class="day__head">
+          <h3>黄昏收尾的夜跑</h3>
+          <div class="facts"><span>5 km</span><span>8'30" 均配</span><span>29 °C</span><span>12 人</span></div>
+          <p>太阳落山才敢出门的七月。逆光里拍了张照，跑完在桥上等最后一位。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-51.jpg" data-title="逆光里的最后一公里" data-meta="2026.07.31 · 黄昏" data-desc="太阳落到树后面，抬手比了个耶。">
+              <img src="assets/img/thumb/img-51.jpg" alt="黄昏逆光" loading="lazy"><span class="ph__cap">黄昏 · 逆光</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-type="video" data-src="assets/video/v4.mp4" data-poster="assets/img/poster/v4.jpg" data-title="傍晚的桥" data-meta="2026.07.31 · 夜跑视频" data-desc="跑完在桥上等后面的人，顺手拍了一段。">
+              <img src="assets/img/poster/v4.jpg" alt="傍晚桥视频封面" loading="lazy">
+              <span class="ph__play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+              <span class="ph__cap">视频 · 15 秒</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-reveal>
+        <div class="day__date"><b>05</b><span>2026.07 · 周六</span><em>团跑</em></div>
+        <div class="day__head">
+          <h3>七月团跑 + 补给碰瓶</h3>
+          <div class="facts"><span>9 km</span><span>8'06" 均配</span><span>31 °C</span><span>17 人</span></div>
+          <p>跑完先碰一瓶，再拍合影。夏天跑一公里出一身汗，补给比配速重要。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-12.jpg" data-title="四个人和四瓶饮料" data-meta="2026.07.05 · 补给点" data-desc="跑完先碰一瓶，这是七月团跑的固定仪式。">
+              <img src="assets/img/thumb/img-12.jpg" alt="四人举饮料" loading="lazy"><span class="ph__cap">补给 · 碰瓶</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-24.jpg" data-title="湿地边的自拍" data-meta="2026.07.05 · 湿地步道" data-desc="跑到湿地边上，三个人停下来拍了张照再继续。">
+              <img src="assets/img/thumb/img-24.jpg" alt="湿地自拍" loading="lazy"><span class="ph__cap">湿地 · 自拍</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-type="video" data-src="assets/video/v3.mp4" data-poster="assets/img/poster/v3.jpg" data-title="边跑边自拍的一段" data-meta="2026.07.05 · 步道" data-desc="她在前面跑，后面的人在镜头里比了个耶。12 秒，晃，但很真实。">
+              <img src="assets/img/poster/v3.jpg" alt="跑步自拍视频封面" loading="lazy">
+              <span class="ph__play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+              <span class="ph__cap">视频 · 12 秒</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 月 -->
+      <div class="day" id="m06" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>13</b><span>2026.06 · 周六</span><em>团跑</em></div>
+        <div class="day__head">
+          <h3>六月团跑，跑完不着急走</h3>
+          <div class="facts"><span>8 km</span><span>7'52" 均配</span><span>24 °C</span><span>14 人</span></div>
+          <p>那段时间流行跑完在长椅上聊天到九点。没人着急回家，也没人看表。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-05.jpg" data-title="林荫道上的六个人" data-meta="2026.06.13 · 公园步道" data-desc="跑完停下来聊天，谁也不着急回家。">
+              <img src="assets/img/thumb/img-05.jpg" alt="林荫道六人" loading="lazy"><span class="ph__cap">跑完 · 聊天</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-06.jpg" data-title="步道边站定的一组人" data-meta="2026.06.13 · 公园" data-desc="秋天这条路会变黄，六月还是一整条绿。">
+              <img src="assets/img/thumb/img-06.jpg" alt="步道站定" loading="lazy"><span class="ph__cap">步道 · 六月绿</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 月 -->
+      <div class="day" id="m05" style="scroll-margin-top:90px" data-reveal>
+        <div class="day__date"><b>16</b><span>2026.05 · 周六</span><em>长距离</em></div>
+        <div class="day__head">
+          <h3>春末的长距离，柳絮刚停</h3>
+          <div class="facts"><span>12 km</span><span>7'25" 均配</span><span>22 °C</span><span>12 人</span></div>
+          <p>柳絮终于落完的那一周，呼吸顺畅了很多。河边和林子两段路，各拍了一张。</p>
+          <div class="day__photos">
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-41.jpg" data-title="水杉林边的三个人" data-meta="2026.05.16 · 水杉林" data-desc="阳光从林子里斜下来，正好打在三张脸上。">
+              <img src="assets/img/thumb/img-41.jpg" alt="水杉林三人" loading="lazy"><span class="ph__cap">水杉 · 三人</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-33.jpg" data-title="河边的四个人" data-meta="2026.05.16 · 临河步道" data-desc="护栏边站一排，是四月到五月最常见的合影姿势。">
+              <img src="assets/img/thumb/img-33.jpg" alt="河边四人" loading="lazy"><span class="ph__cap">河边 · 四人</span>
+            </a>
+            <a class="ph" data-lightbox data-gallery="daily" href="javascript:;" data-src="assets/img/full/img-08.jpg" data-title="晨光里的水杉林" data-meta="2026.05.16 · 早晨" data-desc="五月的早晨有薄雾，光斜着穿过树。">
+              <img src="assets/img/thumb/img-08.jpg" alt="晨光水杉林" loading="lazy"><span class="ph__cap">晨光 · 水杉林</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--line-strong);padding-top:26px;margin-top:6px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center" data-reveal>
+        <div>
+          <h2 style="font-size:clamp(20px,2.6vw,28px);letter-spacing:-.03em">再往前是 2023 年开始的 155 次。</h2>
+          <p style="color:var(--muted);font-size:13.5px;margin:6px 0 0">老照片在慢慢整理补录，跑团的故事从 <a href="about.html" style="text-decoration:underline;text-underline-offset:3px">这一页</a> 开始。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--pink" href="join.html">来跑下一期的第一次</a>
+          <a class="btn btn--ghost" href="checkin.html">看打卡榜单</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="siteFooter"></footer>
+<button id="toTop" aria-label="返回顶部"></button>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

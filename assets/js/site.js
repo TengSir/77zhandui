@@ -19,12 +19,13 @@
   var NAV = [
     ["index.html", "首页", "01"],
     ["about.html", "跑团介绍", "02"],
-    ["checkin.html", "日常打卡", "03"],
-    ["events.html", "赛事风采", "04"],
-    ["party.html", "跑友聚会", "05"],
-    ["knowledge.html", "跑步知识", "06"],
-    ["gear.html", "运动装备", "07"],
-    ["join.html", "加入我们", "08"]
+    ["daily.html", "日常跑步", "03"],
+    ["checkin.html", "自律打卡", "04"],
+    ["events.html", "赛事风采", "05"],
+    ["party.html", "跑友聚会", "06"],
+    ["knowledge.html", "跑步知识", "07"],
+    ["gear.html", "运动装备", "08"],
+    ["join.html", "加入我们", "09"]
   ];
 
   var page = document.body.getAttribute("data-page") || "";
@@ -82,8 +83,9 @@
               '<p style="color:rgba(251,247,241,.42);font-size:11.5px;letter-spacing:.12em">SLOGAN · 奔赴热爱，自在奔跑</p>' +
             "</div>" +
             '<div class="foot-col"><h4>逛一逛</h4>' +
-              '<a href="about.html">跑团介绍 &amp; 章程</a><a href="checkin.html">日常跑步打卡</a>' +
-              '<a href="events.html">赛事活动风采</a><a href="party.html">跑友聚会</a></div>' +
+              '<a href="about.html">跑团介绍 &amp; 章程</a><a href="daily.html">日常跑步时间线</a>' +
+              '<a href="checkin.html">自律打卡</a><a href="events.html">赛事活动风采</a>' +
+              '<a href="party.html">跑友聚会</a></div>' +
             '<div class="foot-col"><h4>学一点</h4>' +
               '<a href="knowledge.html">跑步知识专区</a><a href="checkin.html#tools">配速与心率</a>' +
               '<a href="gear.html">运动装备推荐</a><a href="join.html#faq">新人常见问题</a></div>' +

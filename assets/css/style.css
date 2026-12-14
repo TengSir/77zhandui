@@ -507,6 +507,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .brand__text span{display:none}
 }
 @media(max-width:720px){
+  #toTop{width:40px;height:40px;right:14px;bottom:16px;opacity:.92}
   .join-cta{grid-template-columns:1fr !important;gap:24px !important;padding:26px 20px !important}
   .contact-grid{grid-template-columns:1fr !important}
   .art-body table{font-size:12px}

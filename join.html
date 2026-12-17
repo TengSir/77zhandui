@@ -176,9 +176,9 @@
 
         <div data-reveal data-delay="1">
           <div style="background:#FBF7F1;border:1px solid rgba(251,247,241,.25);padding:20px;text-align:center;color:var(--ink)">
-            <img src="assets/img/qr/join-qr.png" alt="七七战队微信群二维码" style="width:176px;height:176px;max-width:100%;margin:0 auto 14px;border-radius:2px;display:block">
+            <img src="assets/img/qr/join-qr.png" alt="七七战队微信群二维码" data-qr style="width:176px;height:176px;max-width:100%;margin:0 auto 14px;border-radius:2px;display:block">
             <b style="display:block;font-size:15px;margin-bottom:5px">扫码加入跑团群</b>
-            <p style="font-size:12px;color:#5A514A;margin:0;line-height:1.75">群二维码 12 月 18 日前有效，过期请加队长微信。</p>
+            <p style="font-size:12px;color:#5A514A;margin:0;line-height:1.75" data-qr-expire>群二维码 12 月 18 日前有效，过期请加队长微信。</p>
           </div>
           <a class="btn btn--lime" href="#apply" style="width:100%;margin-top:14px">还是先填个表吧</a>
         </div>
@@ -252,5 +252,7 @@
 <footer id="siteFooter"></footer>
 <button id="toTop" aria-label="返回顶部"></button>
 <script src="assets/js/site.js"></script>
+<!-- 内容同步：后台 API 可达时二维码自动更新；域名就绪后内联 window.API_BASE="https://api.你的域名" 激活 -->
+<script src="assets/js/api-sync.js"></script>
 </body>
 </html>

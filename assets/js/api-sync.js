@@ -88,7 +88,7 @@
                 html += '<span class="ph__cap">' + esc(cap || "视频") + "</span></a>";
               } else {
                 html += '<a class="ph" href="javascript:;" data-lightbox data-gallery="daily" data-src="' + esc(p.url) + '" data-title="' + esc(cap || "") + '" data-meta="' + esc(item.date || "") + '" data-desc="">';
-                html += '<img src="' + esc(p.url) + '" alt="' + esc(cap || "跑步照片") + '" loading="lazy">';
+                html += '<img src="' + esc(p.thumb || p.url) + '" alt="' + esc(cap || "跑步照片") + '" loading="lazy">';
                 html += '<span class="ph__cap">' + esc(cap || "") + "</span></a>";
               }
             });

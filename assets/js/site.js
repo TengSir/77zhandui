@@ -90,8 +90,8 @@
               '<a href="knowledge.html">跑步知识专区</a><a href="checkin.html#tools">配速与心率</a>' +
               '<a href="gear.html">运动装备推荐</a><a href="join.html#faq">新人常见问题</a></div>' +
             '<div class="foot-col"><h4>找到我们</h4>' +
-              "<span>微信：77zhandui</span><span>邮箱：77zhandui@163.com</span>" +
-              "<span>集合点：城市公园东门</span>" +
+              "<span>微信：TengSir_</span><span>邮箱：TengSir@live.cn</span>" +
+              "<span>集合点：孙桥公园</span>" +
               '<a href="join.html" style="color:#FF2E63;font-weight:700;margin-top:6px">加入跑团 →</a></div>' +
           "</div>" +
           '<div class="foot-bottom"><span>© <span id="year">2026</span> 七七战队 · 77 RUN CLUB</span>' +
